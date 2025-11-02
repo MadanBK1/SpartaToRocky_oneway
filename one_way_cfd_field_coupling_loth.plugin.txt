@@ -1,0 +1,12 @@
+[Core]
+Name = 1-Way CFD Field Coupling (Loth2021)
+Module = one_way_cfd_field_coupling_loth
+
+[Documentation]
+Author = Your Name
+Version = 1.1.0
+Website =
+Description = 1-way CFD field coupling using Loth et al. (2021) drag correlations for spheres. Uses local point-cloud properties: density, viscosity, Mach; optional Kn.
+
+[Documentation:en]
+Description = 1-way CFD field coupling using Loth et al. (2021) drag correlations for spheres. Uses local point-cloud properties: density, viscosity, Mach; optional Kn.

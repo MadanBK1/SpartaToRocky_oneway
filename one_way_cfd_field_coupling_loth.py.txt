@@ -1,0 +1,26 @@
+from yapsy.IPlugin import IPlugin
+from rocky20.addins.addin_models import data_model
+from rocky20.addins.addin_specs import RockyAddinSpecs
+from rocky20.addins.addin_types import PointCloudName
+
+NAME = '1-Way CFD Field Coupling (Loth2021)'
+
+@data_model(icon=None, caption=NAME)
+class Model:
+    # Pull all physics (u,v,w, density, Mach, viscosity, optional Kn) from the point cloud
+    point_cloud = PointCloudName(caption='Point Cloud')
+
+class Specs(RockyAddinSpecs):
+    name = NAME
+    model = Model
+    _ansys_help_anchor = "Rocky:DEM_Module_1Way_CFD"
+
+    @classmethod
+    def CreateAddin(cls):
+        from pathlib import Path
+        return cls.CreateDynamicAddin(Path(__file__).parent,
+                                      'one_way_cfd_field_coupling_loth')
+
+class Plugin(IPlugin):
+    def get_addin_specs(self):
+        return Specs
